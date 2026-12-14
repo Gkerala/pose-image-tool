@@ -1,5 +1,10 @@
 # 원하는 포즈로 이미지 만드는 도구
 
+## 한눈에 보는 흐름
+테두리 색이 그 단계를 맡는 쪽입니다(금색 = 코드, 청록 = 모델 / 외부 서비스, 금색 채움 = 사람). 빨간 선은 실패하거나 되돌아가는 길입니다.
+
+<p align="center"><img src="docs/flowchart.svg" alt="GPU 확인 → 설치·모델 내려받기 → ComfyUI 서버 → 참조 사진·크기 맞추기 → OpenPose 뼈대 → 포즈 지시+프롬프트 → FLUX.2-klein 생성 → 결과 뼈대 겹쳐 비교 → 조건 실험 → prompts.md·zip" width="620"></p>
+
 ## 도구 설명
 - 참조 사진에서 OpenPose로 관절(뼈대)을 뽑고, 그 뼈대를 FLUX.2-klein 4B에 **참조 이미지(ReferenceLatent)** 로 넣어 프롬프트가 묘사하는 인물을 같은 자세로 그립니다.
 - FLUX.2에는 공식 ControlNet이 없어서 FLUX.2의 다중 참조(multi-reference) 기능으로 포즈 조건을 전달합니다.
